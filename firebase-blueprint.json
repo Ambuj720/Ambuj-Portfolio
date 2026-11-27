@@ -1,0 +1,169 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Publicly readable, admin-managed site content including hero copy, personal profile, skills, services, categories, and editable social links.",
+      "type": "object",
+      "properties": {
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "profession": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "heroHeading": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "heroSubtitle": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "shortIntro": { "type": "string", "maxLength": 800 },
+        "aboutBio": { "type": "string", "maxLength": 4000 },
+        "profileImageUrl": { "type": "string", "maxLength": 1200 },
+        "profileDriveFileId": { "type": "string", "maxLength": 200 },
+        "location": { "type": "string", "maxLength": 140 },
+        "availabilityNote": { "type": "string", "maxLength": 180 },
+        "skills": { "type": "array", "description": "Up to 30 skills" },
+        "software": { "type": "array", "description": "Up to 30 software tools" },
+        "services": { "type": "array", "description": "Up to 12 creative service entries" },
+        "experience": { "type": "array", "description": "Up to 20 user-entered work experience entries" },
+        "education": { "type": "array", "description": "Up to 15 user-entered education entries" },
+        "achievements": { "type": "array", "description": "Up to 20 user-entered achievements" },
+        "categories": { "type": "array", "description": "Up to 30 portfolio categories" },
+        "socialLinks": { "type": "object", "description": "Editable WhatsApp, Email, Instagram, YouTube, LinkedIn links" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerName",
+        "profession",
+        "heroHeading",
+        "heroSubtitle",
+        "shortIntro",
+        "aboutBio",
+        "profileImageUrl",
+        "profileDriveFileId",
+        "location",
+        "availabilityNote",
+        "skills",
+        "software",
+        "services",
+        "experience",
+        "education",
+        "achievements",
+        "categories",
+        "socialLinks",
+        "updatedAt"
+      ]
+    },
+    "AdminDriveConfig": {
+      "title": "AdminDriveConfig",
+      "description": "Private admin-only Google Drive portfolio folder hierarchy mapping.",
+      "type": "object",
+      "properties": {
+        "rootFolderId": { "type": "string", "maxLength": 200 },
+        "rootFolderName": { "type": "string", "maxLength": 200 },
+        "subfolders": { "type": "object", "description": "Folder name to Google Drive folder ID mapping" },
+        "connectedEmail": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rootFolderId", "rootFolderName", "subfolders", "connectedEmail", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A graphic design or video editing portfolio project backed by Google Drive media.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-z0-9-]+$" },
+        "description": { "type": "string", "maxLength": 4000 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tags": { "type": "array", "description": "Up to 15 project tags" },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "coverImageUrl": { "type": "string", "maxLength": 1200 },
+        "coverDriveFileId": { "type": "string", "maxLength": 200 },
+        "mediaUrl": { "type": "string", "maxLength": 1200 },
+        "mediaDriveFileId": { "type": "string", "maxLength": 200 },
+        "gallery": { "type": "array", "description": "Up to 20 gallery media items" },
+        "aspectRatio": { "type": "string", "enum": ["16:9", "4:3", "3:4", "9:16", "1:1"] },
+        "clientOrContext": { "type": "string", "maxLength": 160 },
+        "year": { "type": "string", "maxLength": 20 },
+        "toolsUsed": { "type": "array", "description": "Up to 15 tools used" },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "slug",
+        "description",
+        "category",
+        "tags",
+        "mediaType",
+        "coverImageUrl",
+        "coverDriveFileId",
+        "mediaUrl",
+        "mediaDriveFileId",
+        "gallery",
+        "aspectRatio",
+        "clientOrContext",
+        "year",
+        "toolsUsed",
+        "featured",
+        "published",
+        "order",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Private client contact inquiry submitted via the Contact page. Strictly admin-readable only.",
+      "type": "object",
+      "properties": {
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "senderEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 200 },
+        "projectType": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "budgetOrTimeline": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["new", "read", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "senderName",
+        "senderEmail",
+        "projectType",
+        "budgetOrTimeline",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin identity document.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/site_settings/{docId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Dynamic public portfolio configuration (main document)."
+    },
+    "/admin_config/{docId}": {
+      "schema": { "$ref": "#/entities/AdminDriveConfig" },
+      "description": "Private admin-only Google Drive folder configuration."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Portfolio projects; published entries readable by public, unpublished entries strictly admin-only."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Client inquiries submitted from the public Contact page; strictly admin-readable."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin authorization registry."
+    }
+  }
+}

@@ -1,0 +1,272 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwnerEmail() {
+      return isVerifiedUser()
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'ambujsrivastava920@gmail.com';
+    }
+
+    function isAdmin() {
+      return isOwnerEmail()
+        || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidStringList(val, maxItems) {
+      return val is list
+        && val.size() <= maxItems
+        && (val.size() == 0 || (val[0] is string && val[0].size() <= 120));
+    }
+
+    function isValidMapList(val, maxItems) {
+      return val is list
+        && val.size() <= maxItems
+        && (val.size() == 0 || val[0] is map);
+    }
+
+    function isValidSocialLinks(links) {
+      return links is map
+        && links.keys().hasAll(['whatsapp', 'email', 'instagram', 'youtube', 'linkedin'])
+        && links.keys().hasOnly(['whatsapp', 'email', 'instagram', 'youtube', 'linkedin'])
+        && isValidString(links.whatsapp, 0, 300)
+        && isValidString(links.email, 0, 300)
+        && isValidString(links.instagram, 0, 300)
+        && isValidString(links.youtube, 0, 300)
+        && isValidString(links.linkedin, 0, 300);
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'ownerName', 'profession', 'heroHeading', 'heroSubtitle', 'shortIntro',
+          'aboutBio', 'profileImageUrl', 'profileDriveFileId', 'location',
+          'availabilityNote', 'skills', 'software', 'services', 'experience',
+          'education', 'achievements', 'categories', 'socialLinks', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerName', 'profession', 'heroHeading', 'heroSubtitle', 'shortIntro',
+          'aboutBio', 'profileImageUrl', 'profileDriveFileId', 'location',
+          'availabilityNote', 'skills', 'software', 'services', 'experience',
+          'education', 'achievements', 'categories', 'socialLinks', 'updatedAt'
+        ])
+        && isValidString(data.ownerName, 1, 100)
+        && isValidString(data.profession, 1, 140)
+        && isValidString(data.heroHeading, 1, 180)
+        && isValidString(data.heroSubtitle, 1, 280)
+        && isValidString(data.shortIntro, 0, 800)
+        && isValidString(data.aboutBio, 0, 4000)
+        && isValidString(data.profileImageUrl, 0, 1200)
+        && isValidString(data.profileDriveFileId, 0, 200)
+        && isValidString(data.location, 0, 140)
+        && isValidString(data.availabilityNote, 0, 180)
+        && isValidStringList(data.skills, 30)
+        && isValidStringList(data.software, 30)
+        && isValidMapList(data.services, 12)
+        && isValidMapList(data.experience, 20)
+        && isValidMapList(data.education, 15)
+        && isValidMapList(data.achievements, 20)
+        && isValidStringList(data.categories, 30)
+        && isValidSocialLinks(data.socialLinks)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminDriveConfig(data) {
+      return data.keys().hasAll(['rootFolderId', 'rootFolderName', 'subfolders', 'connectedEmail', 'updatedAt'])
+        && data.keys().hasOnly(['rootFolderId', 'rootFolderName', 'subfolders', 'connectedEmail', 'updatedAt'])
+        && isValidString(data.rootFolderId, 0, 200)
+        && isValidString(data.rootFolderName, 0, 200)
+        && data.subfolders is map
+        && data.subfolders.size() <= 20
+        && isValidString(data.connectedEmail, 0, 200)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll([
+          'title', 'slug', 'description', 'category', 'tags', 'mediaType',
+          'coverImageUrl', 'coverDriveFileId', 'mediaUrl', 'mediaDriveFileId',
+          'gallery', 'aspectRatio', 'clientOrContext', 'year', 'toolsUsed',
+          'featured', 'published', 'order', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'slug', 'description', 'category', 'tags', 'mediaType',
+          'coverImageUrl', 'coverDriveFileId', 'mediaUrl', 'mediaDriveFileId',
+          'gallery', 'aspectRatio', 'clientOrContext', 'year', 'toolsUsed',
+          'featured', 'published', 'order', 'createdAt', 'updatedAt'
+        ])
+        && isValidString(data.title, 1, 160)
+        && isValidString(data.slug, 1, 160)
+        && data.slug.matches('^[a-z0-9-]+$')
+        && isValidString(data.description, 0, 4000)
+        && isValidString(data.category, 1, 80)
+        && isValidStringList(data.tags, 15)
+        && (data.mediaType == 'image' || data.mediaType == 'video')
+        && isValidString(data.coverImageUrl, 0, 1200)
+        && isValidString(data.coverDriveFileId, 0, 200)
+        && isValidString(data.mediaUrl, 0, 1200)
+        && isValidString(data.mediaDriveFileId, 0, 200)
+        && isValidMapList(data.gallery, 20)
+        && (data.aspectRatio == '16:9' || data.aspectRatio == '4:3' || data.aspectRatio == '3:4' || data.aspectRatio == '9:16' || data.aspectRatio == '1:1')
+        && isValidString(data.clientOrContext, 0, 160)
+        && isValidString(data.year, 0, 20)
+        && isValidStringList(data.toolsUsed, 15)
+        && data.featured is bool
+        && data.published is bool
+        && data.order is number
+        && data.order >= 0
+        && data.order <= 10000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll([
+          'senderName', 'senderEmail', 'projectType', 'budgetOrTimeline',
+          'message', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'senderName', 'senderEmail', 'projectType', 'budgetOrTimeline',
+          'message', 'status', 'createdAt'
+        ])
+        && isValidString(data.senderName, 2, 120)
+        && isValidString(data.senderEmail, 5, 200)
+        && data.senderEmail.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && isValidString(data.projectType, 1, 100)
+        && isValidString(data.budgetOrTimeline, 0, 140)
+        && isValidString(data.message, 10, 3000)
+        && (data.status == 'new' || data.status == 'read' || data.status == 'archived')
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'role', 'createdAt'])
+        && isValidString(data.email, 5, 200)
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    // 1. Public dynamic site content (single document: main)
+    match /site_settings/{docId} {
+      allow get: if isValidId(docId) && docId == 'main';
+      allow list: if false;
+      allow create: if isValidId(docId)
+        && docId == 'main'
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidId(docId)
+        && docId == 'main'
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'ownerName', 'profession', 'heroHeading', 'heroSubtitle', 'shortIntro',
+          'aboutBio', 'profileImageUrl', 'profileDriveFileId', 'location',
+          'availabilityNote', 'skills', 'software', 'services', 'experience',
+          'education', 'achievements', 'categories', 'socialLinks', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // 2. Private admin Google Drive configuration
+    match /admin_config/{docId} {
+      allow get: if isValidId(docId) && docId == 'drive' && isAdmin();
+      allow list: if false;
+      allow create: if isValidId(docId)
+        && docId == 'drive'
+        && isValidAdminDriveConfig(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidId(docId)
+        && docId == 'drive'
+        && isValidAdminDriveConfig(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'rootFolderId', 'rootFolderName', 'subfolders', 'connectedEmail', 'updatedAt'
+        ]);
+      allow delete: if isValidId(docId) && docId == 'drive' && isAdmin();
+    }
+
+    // 3. Portfolio projects (zero get/exists calls in allow list for cost optimization)
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isOwnerEmail();
+      allow create: if isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'slug', 'description', 'category', 'tags', 'mediaType',
+          'coverImageUrl', 'coverDriveFileId', 'mediaUrl', 'mediaDriveFileId',
+          'gallery', 'aspectRatio', 'clientOrContext', 'year', 'toolsUsed',
+          'featured', 'published', 'order', 'updatedAt'
+        ]);
+      allow delete: if isValidId(projectId) && isAdmin();
+    }
+
+    // 4. Client contact inquiries (PII strictly admin-only for reads/writes after creation)
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isAdmin();
+      allow list: if isOwnerEmail();
+      allow create: if isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().createdAt == existing().createdAt
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    // 5. Admin registry (strictly owner-managed; prevents self-promotion)
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isSignedIn() && (request.auth.uid == uid || isOwnerEmail());
+      allow list: if isOwnerEmail();
+      allow create: if isValidId(uid)
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == request.time
+        && isOwnerEmail();
+      allow update: if false;
+      allow delete: if isValidId(uid) && isOwnerEmail();
+    }
+  }
+}

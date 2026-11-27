@@ -1,0 +1,262 @@
+import { Project, SiteSettings } from '../types';
+
+export const AUTHORIZED_ADMIN_EMAIL = 'ambujsrivastava920@gmail.com';
+
+export const DEFAULT_CATEGORIES: string[] = [
+  'Logo Design',
+  'Brand Identity',
+  'Poster Design',
+  'Social Media Creatives',
+  'YouTube Thumbnails',
+  'Graphic Design',
+  'Video Editing',
+  'Instagram Reels',
+  'YouTube Shorts',
+  'Promotional Videos',
+];
+
+export const DRIVE_SUBFOLDER_NAMES: string[] = [
+  'Graphic Design',
+  'Logo Design',
+  'Posters',
+  'Social Media',
+  'YouTube Thumbnails',
+  'Video Editing',
+  'Instagram Reels',
+  'YouTube Shorts',
+  'Profile Images',
+];
+
+export const GRAPHIC_DESIGN_CATEGORIES = [
+  'Logo Design',
+  'Brand Identity',
+  'Poster Design',
+  'Social Media Creatives',
+  'YouTube Thumbnails',
+  'Graphic Design',
+];
+
+export const VIDEO_EDITING_CATEGORIES = [
+  'Video Editing',
+  'Instagram Reels',
+  'YouTube Shorts',
+  'Promotional Videos',
+];
+
+export const REELS_SHORTS_CATEGORIES = ['Instagram Reels', 'YouTube Shorts'];
+
+export const DEFAULT_SITE_SETTINGS: SiteSettings = {
+  ownerName: 'Ambuj Srivastava',
+  profession: 'Graphic Designer & Video Editor',
+  heroHeading: "Hi, I'm Ambuj Srivastava.",
+  heroSubtitle: 'Graphic Designer & Video Editor crafting impactful visual experiences.',
+  shortIntro:
+    'I design sharp visual identities, high-CTR thumbnails, and rhythm-driven video edits for creators, founders, and growing brands. Every frame and composition is built to hold attention and communicate with clarity.',
+  aboutBio:
+    "I'm Ambuj Srivastava, an independent Graphic Designer and Video Editor focused on turning raw concepts into memorable visual stories. From minimalist logos and campaign posters to fast-paced Instagram Reels, YouTube Shorts, and promotional edits, I combine visual craft with deliberate pacing and clarity.",
+  profileImageUrl: '/src/assets/images/ambuj_profile_portrait_1795772542105.jpg',
+  profileDriveFileId: '',
+  location: 'India · Available Worldwide',
+  availabilityNote: 'Open for freelance projects & full-time roles',
+  skills: [
+    'Brand Identity Systems',
+    'Logo Design & Typography',
+    'High-CTR YouTube Thumbnails',
+    'Editorial Poster & Print Layout',
+    'Social Media Campaign Design',
+    'Long-Form Video Editing',
+    'Short-Form Reels & Shorts Pacing',
+    'Color Grading & Sound Design',
+    'Motion Graphics & Titles',
+  ],
+  software: [
+    'Adobe Photoshop',
+    'Adobe Illustrator',
+    'Adobe Premiere Pro',
+    'Adobe After Effects',
+    'DaVinci Resolve',
+    'Figma',
+    'CapCut Pro',
+    'Lightroom',
+  ],
+  services: [
+    {
+      title: 'Brand Identity & Logo Systems',
+      description:
+        'Distinctive wordmarks, monograms, color architecture, and cohesive visual kits built for clarity across digital and print surfaces.',
+      category: 'Brand Identity',
+    },
+    {
+      title: 'Posters & Social Media Creatives',
+      description:
+        'Editorial posters, campaign carousels, and launch graphics tailored for visual impact and consistent feed aesthetics.',
+      category: 'Graphic Design',
+    },
+    {
+      title: 'YouTube Thumbnails',
+      description:
+        'Scroll-stopping thumbnail compositions combining expressive framing, clean hierarchy, and high-contrast color direction.',
+      category: 'YouTube Thumbnails',
+    },
+    {
+      title: 'Video Editing, Reels & Shorts',
+      description:
+        'Narrative-led video editing, dynamic short-form cuts, crisp sound design, and cinematic color grading engineered for retention.',
+      category: 'Video Editing',
+    },
+  ],
+  // Intentionally empty by default: never invent qualifications or work history.
+  // Ambuj can add his real experience, education, and achievements in /admin.
+  experience: [],
+  education: [],
+  achievements: [],
+  categories: DEFAULT_CATEGORIES,
+  socialLinks: {
+    whatsapp: '',
+    email: 'ambujsrivastava920@gmail.com',
+    instagram: '',
+    youtube: '',
+    linkedin: '',
+  },
+};
+
+export const STARTER_PROJECTS: Project[] = [
+  {
+    id: 'starter-brand-monolith',
+    title: 'Monolith Architectural Identity',
+    slug: 'monolith-architectural-identity',
+    description:
+      'A minimalist brand identity system built around geometric proportion, tactile monochrome stationery, and a crisp embossed monogram crafted for architectural elegance across print and digital touchpoints.',
+    category: 'Brand Identity',
+    tags: ['Monogram', 'Stationery', 'Minimalist', 'Print'],
+    mediaType: 'image',
+    coverImageUrl: '/src/assets/images/work_brand_identity_1795772541079.jpg',
+    coverDriveFileId: '',
+    mediaUrl: '/src/assets/images/work_brand_identity_1795772541079.jpg',
+    mediaDriveFileId: '',
+    gallery: [],
+    aspectRatio: '4:3',
+    clientOrContext: 'Portfolio Showcase Sample',
+    year: '2026',
+    toolsUsed: ['Adobe Illustrator', 'Adobe Photoshop'],
+    featured: true,
+    published: true,
+    order: 0,
+    isStarterSeed: true,
+  },
+  {
+    id: 'starter-prism-poster',
+    title: 'Prism Resonance Exhibition Poster',
+    slug: 'prism-resonance-exhibition-poster',
+    description:
+      'An editorial gallery poster exploring sculptural violet and electric cobalt geometric depth against a matte obsidian surface. Designed for strong legibility from distance and tactile print richness.',
+    category: 'Poster Design',
+    tags: ['Poster', 'Editorial', 'Geometric', 'Print'],
+    mediaType: 'image',
+    coverImageUrl: '/src/assets/images/work_poster_design_1795772539505.jpg',
+    coverDriveFileId: '',
+    mediaUrl: '/src/assets/images/work_poster_design_1795772539505.jpg',
+    mediaDriveFileId: '',
+    gallery: [],
+    aspectRatio: '3:4',
+    clientOrContext: 'Portfolio Showcase Sample',
+    year: '2026',
+    toolsUsed: ['Adobe Photoshop', 'Adobe Illustrator'],
+    featured: true,
+    published: true,
+    order: 1,
+    isStarterSeed: true,
+  },
+  {
+    id: 'starter-cinema-thumbnail',
+    title: 'Filmmaker Studio Breakdown Thumbnail',
+    slug: 'filmmaker-studio-breakdown-thumbnail',
+    description:
+      'High-contrast YouTube thumbnail key visual built around dramatic rim lighting, deep studio atmosphere, and unmistakable focal separation engineered for instant feed recognition.',
+    category: 'YouTube Thumbnails',
+    tags: ['YouTube', 'Thumbnail', 'Color Contrast', 'Creator'],
+    mediaType: 'image',
+    coverImageUrl: '/src/assets/images/work_youtube_thumbnail_1795772539502.jpg',
+    coverDriveFileId: '',
+    mediaUrl: '/src/assets/images/work_youtube_thumbnail_1795772539502.jpg',
+    mediaDriveFileId: '',
+    gallery: [],
+    aspectRatio: '16:9',
+    clientOrContext: 'Portfolio Showcase Sample',
+    year: '2026',
+    toolsUsed: ['Adobe Photoshop', 'Lightroom'],
+    featured: true,
+    published: true,
+    order: 2,
+    isStarterSeed: true,
+  },
+  {
+    id: 'starter-color-grade-reel',
+    title: 'Cinematic Post-Production & Grade Reel',
+    slug: 'cinematic-post-production-grade-reel',
+    description:
+      'Precision timeline pacing, custom look development, and atmospheric sound design cut for brand films and creator documentaries, balancing visual rhythm with clean narrative flow.',
+    category: 'Video Editing',
+    tags: ['Color Grading', 'Editing', 'Promotional', 'Showreel'],
+    mediaType: 'video',
+    coverImageUrl: '/src/assets/images/work_video_editing_1795772538507.jpg',
+    coverDriveFileId: '',
+    mediaUrl: '/src/assets/images/work_video_editing_1795772538507.jpg',
+    mediaDriveFileId: '',
+    gallery: [],
+    aspectRatio: '16:9',
+    clientOrContext: 'Portfolio Showcase Sample',
+    year: '2026',
+    toolsUsed: ['Adobe Premiere Pro', 'DaVinci Resolve', 'After Effects'],
+    featured: true,
+    published: true,
+    order: 3,
+    isStarterSeed: true,
+  },
+  {
+    id: 'starter-vertical-reel',
+    title: 'Kinetic Vertical Reel Cut',
+    slug: 'kinetic-vertical-reel-cut',
+    description:
+      'Fast-paced 9:16 vertical storytelling designed for Instagram Reels and YouTube Shorts with crisp beat-synced transitions and bold kinetic typography.',
+    category: 'Instagram Reels',
+    tags: ['Reels', 'Vertical Video', 'Motion', 'Short-Form'],
+    mediaType: 'video',
+    coverImageUrl: '/src/assets/images/work_poster_design_1795772539505.jpg',
+    coverDriveFileId: '',
+    mediaUrl: '/src/assets/images/work_poster_design_1795772539505.jpg',
+    mediaDriveFileId: '',
+    gallery: [],
+    aspectRatio: '9:16',
+    clientOrContext: 'Portfolio Showcase Sample',
+    year: '2026',
+    toolsUsed: ['Adobe Premiere Pro', 'After Effects'],
+    featured: false,
+    published: true,
+    order: 4,
+    isStarterSeed: true,
+  },
+  {
+    id: 'starter-logo-mark',
+    title: 'Minimalist Monogram Collection',
+    slug: 'minimalist-monogram-collection',
+    description:
+      'Precision-crafted geometric logos and lettermarks engineered to stay crisp from 24px social avatars up to large-format print signage.',
+    category: 'Logo Design',
+    tags: ['Logo', 'Typography', 'Vector', 'Branding'],
+    mediaType: 'image',
+    coverImageUrl: '/src/assets/images/work_brand_identity_1795772541079.jpg',
+    coverDriveFileId: '',
+    mediaUrl: '/src/assets/images/work_brand_identity_1795772541079.jpg',
+    mediaDriveFileId: '',
+    gallery: [],
+    aspectRatio: '1:1',
+    clientOrContext: 'Portfolio Showcase Sample',
+    year: '2026',
+    toolsUsed: ['Adobe Illustrator', 'Figma'],
+    featured: false,
+    published: true,
+    order: 5,
+    isStarterSeed: true,
+  },
+];
